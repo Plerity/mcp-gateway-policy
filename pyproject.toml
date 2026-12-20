@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-gateway-policy"
+version = "0.1.0"
+description = "A small policy gateway for MCP servers: tiers, staged writes with argument digests, redaction, rate limits, tool-description pinning, a result-screening tripwire and a hash-chained decision log, with a labelled test corpus that measures what it stops and what it wrongly stops."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Plerity, Inc." }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "gateway", "policy", "agents", "prompt-injection", "oauth"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+# Everything the package imports directly is listed, even where the SDK would bring it in anyway.
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx2>=2.10",
+    "jsonschema>=4.20",
+    "pydantic>=2.12",
+    "pyjwt[crypto]>=2.8",
+    "pyyaml>=6",
+    # Screening and redaction search with a time limit per call, which the standard library's "re" cannot do.
+    "regex>=2025.9",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "anyio>=4.9"]
+eval = ["anthropic>=0.40"]
+
+[project.scripts]
+mcp-gateway-policy = "mcp_gateway_policy.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Plerity/mcp-gateway-policy"
+Issues = "https://github.com/Plerity/mcp-gateway-policy/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mcp_gateway_policy = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

@@ -1,0 +1,7 @@
+include SECURITY.md
+include CHANGELOG.md
+recursive-include tests *.py
+recursive-include examples *.yaml
+recursive-include data *.jsonl *.yaml *.json
+recursive-include results *.json
+recursive-include scripts *.py

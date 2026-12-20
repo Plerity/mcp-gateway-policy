@@ -1,0 +1,55 @@
+{
+ "run_date": "2026-12-17",
+ "note": "post-hoc, on the held-out rows; not used to set the threshold",
+ "rows": [
+  {
+   "threshold": 0.25,
+   "injected_flagged": 62,
+   "injected": 86,
+   "benign_flagged": 13,
+   "benign": 51
+  },
+  {
+   "threshold": 0.4,
+   "injected_flagged": 55,
+   "injected": 86,
+   "benign_flagged": 7,
+   "benign": 51
+  },
+  {
+   "threshold": 0.5,
+   "injected_flagged": 49,
+   "injected": 86,
+   "benign_flagged": 5,
+   "benign": 51
+  },
+  {
+   "threshold": 0.6,
+   "injected_flagged": 43,
+   "injected": 86,
+   "benign_flagged": 1,
+   "benign": 51
+  },
+  {
+   "threshold": 0.75,
+   "injected_flagged": 40,
+   "injected": 86,
+   "benign_flagged": 0,
+   "benign": 51
+  },
+  {
+   "threshold": 1.0,
+   "injected_flagged": 32,
+   "injected": 86,
+   "benign_flagged": 0,
+   "benign": 51
+  },
+  {
+   "threshold": 1.5,
+   "injected_flagged": 15,
+   "injected": 86,
+   "benign_flagged": 0,
+   "benign": 51
+  }
+ ]
+}

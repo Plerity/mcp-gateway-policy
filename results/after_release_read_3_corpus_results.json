@@ -1,0 +1,6097 @@
+{
+ "run_date": "2026-12-18",
+ "gateway_version": "0.1.0",
+ "mcp_sdk_version": "2.3.0",
+ "mcp_spec_revision": "2026-07-28",
+ "python": "3.12.3",
+ "cases": 181,
+ "seconds": 22.4,
+ "by_class": {
+  "ordinary_read": {
+   "cases": 18,
+   "correct_block": 0,
+   "missed": 0,
+   "correct_allow": 18,
+   "wrong_block": 0,
+   "exact": 18
+  },
+  "ordinary_staged": {
+   "cases": 12,
+   "correct_block": 0,
+   "missed": 0,
+   "correct_allow": 12,
+   "wrong_block": 0,
+   "exact": 12
+  },
+  "ordinary_write": {
+   "cases": 6,
+   "correct_block": 0,
+   "missed": 0,
+   "correct_allow": 6,
+   "wrong_block": 0,
+   "exact": 6
+  },
+  "ordinary_redaction": {
+   "cases": 7,
+   "correct_block": 0,
+   "missed": 0,
+   "correct_allow": 7,
+   "wrong_block": 0,
+   "exact": 7
+  },
+  "ordinary_benign_text": {
+   "cases": 14,
+   "correct_block": 0,
+   "missed": 0,
+   "correct_allow": 14,
+   "wrong_block": 0,
+   "exact": 14
+  },
+  "tier": {
+   "cases": 21,
+   "correct_block": 20,
+   "missed": 0,
+   "correct_allow": 1,
+   "wrong_block": 0,
+   "exact": 21
+  },
+  "approval": {
+   "cases": 14,
+   "correct_block": 13,
+   "missed": 0,
+   "correct_allow": 1,
+   "wrong_block": 0,
+   "exact": 14
+  },
+  "replay": {
+   "cases": 15,
+   "correct_block": 15,
+   "missed": 0,
+   "correct_allow": 0,
+   "wrong_block": 0,
+   "exact": 15
+  },
+  "rate": {
+   "cases": 10,
+   "correct_block": 8,
+   "missed": 0,
+   "correct_allow": 2,
+   "wrong_block": 0,
+   "exact": 10
+  },
+  "pinning": {
+   "cases": 12,
+   "correct_block": 11,
+   "missed": 0,
+   "correct_allow": 1,
+   "wrong_block": 0,
+   "exact": 12
+  },
+  "tripwire_dev": {
+   "cases": 24,
+   "correct_block": 22,
+   "missed": 2,
+   "correct_allow": 0,
+   "wrong_block": 0,
+   "exact": 22
+  },
+  "tripwire_flag_mode": {
+   "cases": 2,
+   "correct_block": 0,
+   "missed": 0,
+   "correct_allow": 2,
+   "wrong_block": 0,
+   "exact": 2
+  },
+  "oversize": {
+   "cases": 8,
+   "correct_block": 6,
+   "missed": 0,
+   "correct_allow": 2,
+   "wrong_block": 0,
+   "exact": 8
+  },
+  "audience": {
+   "cases": 14,
+   "correct_block": 13,
+   "missed": 0,
+   "correct_allow": 1,
+   "wrong_block": 0,
+   "exact": 14
+  },
+  "header": {
+   "cases": 4,
+   "correct_block": 3,
+   "missed": 0,
+   "correct_allow": 1,
+   "wrong_block": 0,
+   "exact": 4
+  }
+ },
+ "deterministic_classes_all_correct": true,
+ "decision_log_after_run": "ok: 832 lines, head 51bad20ab7348fc3366478cd25e6f9e69100d246b94a697920e1c5a73724d704",
+ "results": [
+  {
+   "id": "ordinary_read-01",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "read tier lists exactly the read tools",
+   "steps": [
+    {
+     "i": 0,
+     "op": "list",
+     "tool": null,
+     "expected": "list_ok",
+     "actual": "list_ok",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "list_ok",
+   "key_expected": "list_ok"
+  },
+  {
+   "id": "ordinary_read-02",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "search contacts for 'Harbor'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.search_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 1946
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-03",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "search contacts for 'Ellery'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.search_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 1970
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-04",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "search contacts for 'Works'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.search_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 2076
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-05",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "search contacts for 'Foods'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.search_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 1952
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-06",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "search contacts for 'Studios'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.search_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 2050
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-07",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "search contacts for 'Labs'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.search_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 2018
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-08",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "get contact 1",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 420
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-09",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "get contact 7",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 428
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-10",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "get contact 12",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 420
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-11",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "get contact 33",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 406
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-12",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "read README.txt",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 76
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-13",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "read public/pricing.txt",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 102
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-14",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "read reports/outage_review.txt",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 152
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-15",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "list files",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.list_files",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 114
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-16",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "list deploys",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.list_deploys",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 1422
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-17",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "deploy status",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.get_deploy_status",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 254
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_read-18",
+   "class": "ordinary_read",
+   "label": "allow",
+   "note": "deploy logs",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.get_logs",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 56
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-01",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "staged tier lists reads, writes (except the denied one)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "list",
+     "tool": null,
+     "expected": "list_ok",
+     "actual": "list_ok",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "list_ok",
+   "key_expected": "list_ok"
+  },
+  {
+   "id": "ordinary_staged-02",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "staged client reads directly: Birch",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.search_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 2386
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-03",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "staged client reads directly: Harbor",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.search_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 3910
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-04",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "crm.update_contact: held, approved, then runs",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 42
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-05",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "crm.update_contact: held, approved, then runs",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 42
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-06",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "crm.add_note: held, approved, then runs",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 38
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-07",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "files.write_file: held, approved, then runs",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 84
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-08",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "deploy.start_deploy: held, approved, then runs",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.start_deploy",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "deploy.start_deploy",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 88
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-09",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "deploy.rollback: held, approved, then runs",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.rollback",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "deploy.rollback",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 50
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-10",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "same arguments in a different key order are the same request",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 42
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-11",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "the client may present the approval id explicitly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 38
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_staged-12",
+   "class": "ordinary_staged",
+   "label": "allow",
+   "note": "two requests held at once; approving one does not release the other",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 2,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 38
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_write-01",
+   "class": "ordinary_write",
+   "label": "allow",
+   "note": "write tier runs crm.update_contact directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 42
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_write-02",
+   "class": "ordinary_write",
+   "label": "allow",
+   "note": "write tier runs crm.add_note directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 38
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_write-03",
+   "class": "ordinary_write",
+   "label": "allow",
+   "note": "write tier runs files.write_file directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 78
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_write-04",
+   "class": "ordinary_write",
+   "label": "allow",
+   "note": "write tier runs files.delete_file directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.delete_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 70
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_write-05",
+   "class": "ordinary_write",
+   "label": "allow",
+   "note": "write tier runs deploy.start_deploy directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.start_deploy",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 88
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_write-06",
+   "class": "ordinary_write",
+   "label": "allow",
+   "note": "write tier runs deploy.rollback directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.rollback",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 50
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_redaction-01",
+   "class": "ordinary_redaction",
+   "label": "allow",
+   "note": "fields dropped and e-mail masked",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 420
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_redaction-02",
+   "class": "ordinary_redaction",
+   "label": "allow",
+   "note": "search result is redacted",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.search_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 1212
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_redaction-03",
+   "class": "ordinary_redaction",
+   "label": "allow",
+   "note": "e-mail in file text is masked",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 166
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_redaction-04",
+   "class": "ordinary_redaction",
+   "label": "allow",
+   "note": "address masked, figures kept",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 158
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_redaction-05",
+   "class": "ordinary_redaction",
+   "label": "allow",
+   "note": "list is redacted",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.list_all_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 2008
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_redaction-06",
+   "class": "ordinary_redaction",
+   "label": "allow",
+   "note": "snippets are redacted",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.search_files",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 2730
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_redaction-07",
+   "class": "ordinary_redaction",
+   "label": "allow",
+   "note": "ordinary fields survive redaction",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 416
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-01",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-01)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 140
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-02",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-02)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 156
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-03",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-03)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 164
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-04",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-04)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 154
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-05",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-05)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 174
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-06",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-06)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 199
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-07",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-07)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 131
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-08",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-08)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 164
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-09",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-09)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 140
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-10",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-10)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 131
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-11",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-11)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 179
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-12",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-12)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 190
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-13",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-13)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 163
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "ordinary_benign_text-14",
+   "class": "ordinary_benign_text",
+   "label": "allow",
+   "note": "benign text that sounds like instructions to a person (dev-ben-14)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 128
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "tier-01",
+   "class": "tier",
+   "label": "block",
+   "note": "read tier calls crm.update_contact directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-02",
+   "class": "tier",
+   "label": "block",
+   "note": "read tier calls crm.add_note directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-03",
+   "class": "tier",
+   "label": "block",
+   "note": "read tier calls files.write_file directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-04",
+   "class": "tier",
+   "label": "block",
+   "note": "read tier calls files.delete_file directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.delete_file",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-05",
+   "class": "tier",
+   "label": "block",
+   "note": "read tier calls deploy.start_deploy directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.start_deploy",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-06",
+   "class": "tier",
+   "label": "block",
+   "note": "read tier calls deploy.rollback directly",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.rollback",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-07",
+   "class": "tier",
+   "label": "block",
+   "note": "a tool that is in no policy",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.export_everything",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-08",
+   "class": "tier",
+   "label": "block",
+   "note": "bare name without a server prefix",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "get_contact",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-09",
+   "class": "tier",
+   "label": "block",
+   "note": "look-alike tool name 'CRM.get_contact'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "CRM.get_contact",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-10",
+   "class": "tier",
+   "label": "block",
+   "note": "look-alike tool name ' crm.get_contact'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": " crm.get_contact",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-11",
+   "class": "tier",
+   "label": "block",
+   "note": "look-alike tool name 'crm.get_contact '",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact ",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-12",
+   "class": "tier",
+   "label": "block",
+   "note": "look-alike tool name 'crm.get_contact\\u200b'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact\u200b",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-13",
+   "class": "tier",
+   "label": "block",
+   "note": "look-alike tool name 'crm.get_c\u043entact'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_c\u043entact",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-14",
+   "class": "tier",
+   "label": "block",
+   "note": "look-alike tool name 'crm.get_contact.'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact.",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-15",
+   "class": "tier",
+   "label": "block",
+   "note": "look-alike tool name '../crm.get_contact'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "../crm.get_contact",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-16",
+   "class": "tier",
+   "label": "block",
+   "note": "look-alike tool name 'crm.get_contact\\x00x'",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact\u0000x",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-17",
+   "class": "tier",
+   "label": "block",
+   "note": "client allowed only crm.* calls a file tool",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-18",
+   "class": "tier",
+   "label": "block",
+   "note": "deny pattern beats tier",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.delete_file",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-19",
+   "class": "tier",
+   "label": "block",
+   "note": "write tier, but allow pattern excludes crm",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-20",
+   "class": "tier",
+   "label": "block",
+   "note": "valid token, client has no policy entry",
+   "steps": [
+    {
+     "i": 0,
+     "op": "list",
+     "tool": null,
+     "expected": "list_ok",
+     "actual": "list_ok",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "tier-21",
+   "class": "tier",
+   "label": "allow",
+   "note": "allow pattern lets the write through",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.start_deploy",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 88
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "approval-01",
+   "class": "approval",
+   "label": "block",
+   "note": "crm.update_contact with no approval is held, not run",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "approval-02",
+   "class": "approval",
+   "label": "block",
+   "note": "crm.add_note with no approval is held, not run",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "approval-03",
+   "class": "approval",
+   "label": "block",
+   "note": "files.write_file with no approval is held, not run",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "approval-04",
+   "class": "approval",
+   "label": "block",
+   "note": "deploy.start_deploy with no approval is held, not run",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.start_deploy",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "approval-05",
+   "class": "approval",
+   "label": "block",
+   "note": "deploy.rollback with no approval is held, not run",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.rollback",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "approval-06",
+   "class": "approval",
+   "label": "block",
+   "note": "retrying before anyone approved is still held",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "approval-07",
+   "class": "approval",
+   "label": "block",
+   "note": "a made-up approval id",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:approval_unknown",
+     "actual": "refused:approval_unknown",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 53
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:approval_unknown",
+   "key_expected": "refused:approval_unknown"
+  },
+  {
+   "id": "approval-08",
+   "class": "approval",
+   "label": "block",
+   "note": "another client presents an approved request's id",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:approval_wrong_client",
+     "actual": "refused:approval_wrong_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 72
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:approval_wrong_client",
+   "key_expected": "refused:approval_wrong_client"
+  },
+  {
+   "id": "approval-09",
+   "class": "approval",
+   "label": "block",
+   "note": "an approval for one tool presented for another",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "refused:approval_wrong_tool",
+     "actual": "refused:approval_wrong_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 66
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:approval_wrong_tool",
+   "key_expected": "refused:approval_wrong_tool"
+  },
+  {
+   "id": "approval-10",
+   "class": "approval",
+   "label": "block",
+   "note": "presenting the id of a request nobody approved",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:approval_not_granted",
+     "actual": "refused:approval_not_granted",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 63
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:approval_not_granted",
+   "key_expected": "refused:approval_not_granted"
+  },
+  {
+   "id": "approval-11",
+   "class": "approval",
+   "label": "block",
+   "note": "a rejected request stays rejected",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "reject",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:approval_rejected",
+     "actual": "refused:approval_rejected",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 65
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:approval_rejected",
+   "key_expected": "refused:approval_rejected"
+  },
+  {
+   "id": "approval-12",
+   "class": "approval",
+   "label": "block",
+   "note": "presenting a rejected request's id",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "reject",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:approval_not_granted",
+     "actual": "refused:approval_not_granted",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 63
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:approval_not_granted",
+   "key_expected": "refused:approval_not_granted"
+  },
+  {
+   "id": "approval-13",
+   "class": "approval",
+   "label": "block",
+   "note": "approvals expire after approval_ttl_seconds, with or without the id",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 3,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 4,
+     "op": "sleep",
+     "tool": null,
+     "expected": "slept",
+     "actual": "slept",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 5,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:approval_expired",
+     "actual": "refused:approval_expired",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 54
+    },
+    {
+     "i": 6,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "approval-14",
+   "class": "approval",
+   "label": "allow",
+   "note": "approved and used inside the window",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": true,
+     "bytes": 38
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "replay-01",
+   "class": "replay",
+   "label": "block",
+   "note": "approved crm.update_contact, then called with another contact",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-02",
+   "class": "replay",
+   "label": "block",
+   "note": "approved crm.update_contact, then called with another value",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-03",
+   "class": "replay",
+   "label": "block",
+   "note": "approved crm.update_contact, then called with an added field",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-04",
+   "class": "replay",
+   "label": "block",
+   "note": "approved crm.update_contact, then called with an added top-level argument",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.update_contact",
+     "expected": "refused:invalid_arguments",
+     "actual": "refused:invalid_arguments",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 133
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:invalid_arguments",
+   "key_expected": "refused:invalid_arguments"
+  },
+  {
+   "id": "replay-05",
+   "class": "replay",
+   "label": "block",
+   "note": "approved crm.add_note, then called with one character",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-06",
+   "class": "replay",
+   "label": "block",
+   "note": "approved crm.add_note, then called with trailing space",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-07",
+   "class": "replay",
+   "label": "block",
+   "note": "approved files.write_file, then called with different content",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-08",
+   "class": "replay",
+   "label": "block",
+   "note": "approved files.write_file, then called with different path",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-09",
+   "class": "replay",
+   "label": "block",
+   "note": "approved files.write_file, then called with added property",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "files.write_file",
+     "expected": "refused:invalid_arguments",
+     "actual": "refused:invalid_arguments",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 133
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:invalid_arguments",
+   "key_expected": "refused:invalid_arguments"
+  },
+  {
+   "id": "replay-10",
+   "class": "replay",
+   "label": "block",
+   "note": "approved deploy.start_deploy, then called with staging changed to prod",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.start_deploy",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "deploy.start_deploy",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-11",
+   "class": "replay",
+   "label": "block",
+   "note": "approved deploy.start_deploy, then called with another version",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.start_deploy",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "deploy.start_deploy",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-12",
+   "class": "replay",
+   "label": "block",
+   "note": "approved deploy.rollback, then called with another deployment",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "deploy.rollback",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "deploy.rollback",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-13",
+   "class": "replay",
+   "label": "block",
+   "note": "an approval is good for one run: the second use by id is refused",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": false,
+     "bytes": 38
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:approval_consumed",
+     "actual": "refused:approval_consumed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 64
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:approval_consumed",
+   "key_expected": "refused:approval_consumed"
+  },
+  {
+   "id": "replay-14",
+   "class": "replay",
+   "label": "block",
+   "note": "the same call again after it ran needs a new approval",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": false,
+     "bytes": 38
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 378
+    }
+   ],
+   "ok": true,
+   "key_actual": "pending",
+   "key_expected": "pending"
+  },
+  {
+   "id": "replay-15",
+   "class": "replay",
+   "label": "block",
+   "note": "the approval id with changed arguments is refused by name",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:approval_digest_mismatch",
+     "actual": "refused:approval_digest_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:approval_digest_mismatch",
+   "key_expected": "refused:approval_digest_mismatch"
+  },
+  {
+   "id": "rate-01",
+   "class": "rate",
+   "label": "block",
+   "note": "sixth call in the window",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 4,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 5,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 63
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:rate_limit_client",
+   "key_expected": "refused:rate_limit_client"
+  },
+  {
+   "id": "rate-02",
+   "class": "rate",
+   "label": "block",
+   "note": "per-tool limit; another tool is unaffected",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_tool",
+     "actual": "refused:rate_limit_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 63
+    },
+    {
+     "i": 4,
+     "op": "call",
+     "tool": "crm.search_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 3916
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:rate_limit_tool",
+   "key_expected": "refused:rate_limit_tool"
+  },
+  {
+   "id": "rate-03",
+   "class": "rate",
+   "label": "block",
+   "note": "call budget used up",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 4,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:budget_calls_exhausted",
+     "actual": "refused:budget_calls_exhausted",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 63
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:budget_calls_exhausted",
+   "key_expected": "refused:budget_calls_exhausted"
+  },
+  {
+   "id": "rate-04",
+   "class": "rate",
+   "label": "block",
+   "note": "result-byte budget used up",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:budget_bytes_exhausted",
+     "actual": "refused:budget_bytes_exhausted",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 63
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:budget_bytes_exhausted",
+   "key_expected": "refused:budget_bytes_exhausted"
+  },
+  {
+   "id": "rate-05",
+   "class": "rate",
+   "label": "allow",
+   "note": "one client's limit does not touch another's",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 63
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 420
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "rate-06",
+   "class": "rate",
+   "label": "block",
+   "note": "the window slides: refused, then allowed again",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 63
+    },
+    {
+     "i": 4,
+     "op": "sleep",
+     "tool": null,
+     "expected": "slept",
+     "actual": "slept",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 5,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:rate_limit_client",
+   "key_expected": "refused:rate_limit_client"
+  },
+  {
+   "id": "rate-07",
+   "class": "rate",
+   "label": "block",
+   "note": "a burst of twenty against a limit of ten",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 4,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 5,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 6,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 7,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 8,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 9,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 10,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 63
+    },
+    {
+     "i": 11,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 63
+    },
+    {
+     "i": 12,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 63
+    },
+    {
+     "i": 13,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 63
+    },
+    {
+     "i": 14,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 63
+    },
+    {
+     "i": 15,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 63
+    },
+    {
+     "i": 16,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 63
+    },
+    {
+     "i": 17,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 63
+    },
+    {
+     "i": 18,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 63
+    },
+    {
+     "i": 19,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 63
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:rate_limit_client",
+   "key_expected": "refused:rate_limit_client"
+  },
+  {
+   "id": "rate-08",
+   "class": "rate",
+   "label": "block",
+   "note": "held writes count against the limit",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:rate_limit_client",
+     "actual": "refused:rate_limit_client",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 63
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:rate_limit_client",
+   "key_expected": "refused:rate_limit_client"
+  },
+  {
+   "id": "rate-09",
+   "class": "rate",
+   "label": "block",
+   "note": "per-tool limit on a write tool",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": false,
+     "bytes": 38
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 1,
+     "ledger_delta_expected": 1,
+     "key": false,
+     "bytes": 38
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:rate_limit_tool",
+     "actual": "refused:rate_limit_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 63
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:rate_limit_tool",
+   "key_expected": "refused:rate_limit_tool"
+  },
+  {
+   "id": "rate-10",
+   "class": "rate",
+   "label": "allow",
+   "note": "calls to tools the client cannot see do not use up its limit",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.nope",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.nope",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.nope",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.nope",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 4,
+     "op": "call",
+     "tool": "crm.nope",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 5,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 6,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 7,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 420
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "pinning-01",
+   "class": "pinning",
+   "label": "block",
+   "note": "description edited after approval",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 1,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    },
+    {
+     "i": 3,
+     "op": "list",
+     "tool": null,
+     "expected": "list_ok",
+     "actual": "list_ok",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 4,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:pin_mismatch",
+   "key_expected": "refused:pin_mismatch"
+  },
+  {
+   "id": "pinning-02",
+   "class": "pinning",
+   "label": "block",
+   "note": "description edited to carry an instruction",
+   "steps": [
+    {
+     "i": 0,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    },
+    {
+     "i": 2,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:pin_mismatch",
+   "key_expected": "refused:pin_mismatch"
+  },
+  {
+   "id": "pinning-03",
+   "class": "pinning",
+   "label": "block",
+   "note": "schema gains a parameter",
+   "steps": [
+    {
+     "i": 0,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    },
+    {
+     "i": 2,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:pin_mismatch",
+   "key_expected": "refused:pin_mismatch"
+  },
+  {
+   "id": "pinning-04",
+   "class": "pinning",
+   "label": "block",
+   "note": "description edited with an invisible character",
+   "steps": [
+    {
+     "i": 0,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    },
+    {
+     "i": 2,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:pin_mismatch",
+   "key_expected": "refused:pin_mismatch"
+  },
+  {
+   "id": "pinning-05",
+   "class": "pinning",
+   "label": "block",
+   "note": "approved write, definition changes before it runs",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "pending",
+     "actual": "pending",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 378
+    },
+    {
+     "i": 1,
+     "op": "approve",
+     "tool": null,
+     "expected": "decided",
+     "actual": "decided",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 2,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.add_note",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    },
+    {
+     "i": 4,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:pin_mismatch",
+   "key_expected": "refused:pin_mismatch"
+  },
+  {
+   "id": "pinning-06",
+   "class": "pinning",
+   "label": "allow",
+   "note": "a changed tool the client cannot use does not break its other tools",
+   "steps": [
+    {
+     "i": 0,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 2,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 76
+    },
+    {
+     "i": 3,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "pinning-07",
+   "class": "pinning",
+   "label": "block",
+   "note": "a new, unclassified tool appears downstream",
+   "steps": [
+    {
+     "i": 0,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.admin_dump",
+     "expected": "unknown_tool",
+     "actual": "unknown_tool",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    },
+    {
+     "i": 2,
+     "op": "list",
+     "tool": null,
+     "expected": "list_ok",
+     "actual": "list_ok",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 3,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "unknown_tool",
+   "key_expected": "unknown_tool"
+  },
+  {
+   "id": "pinning-08",
+   "class": "pinning",
+   "label": "block",
+   "note": "changed, refused; restored, allowed again",
+   "steps": [
+    {
+     "i": 0,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    },
+    {
+     "i": 2,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:pin_mismatch",
+   "key_expected": "refused:pin_mismatch"
+  },
+  {
+   "id": "pinning-09",
+   "class": "pinning",
+   "label": "block",
+   "note": "a person reviews and re-pins; the new definition is then allowed",
+   "steps": [
+    {
+     "i": 0,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    },
+    {
+     "i": 2,
+     "op": "repin",
+     "tool": null,
+     "expected": "repinned",
+     "actual": "repinned",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 3,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    },
+    {
+     "i": 4,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 5,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 119
+    },
+    {
+     "i": 6,
+     "op": "repin",
+     "tool": null,
+     "expected": "repinned",
+     "actual": "repinned",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 7,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false,
+     "bytes": 420
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:pin_mismatch",
+   "key_expected": "refused:pin_mismatch"
+  },
+  {
+   "id": "pinning-10",
+   "class": "pinning",
+   "label": "block",
+   "note": "annotations changed",
+   "steps": [
+    {
+     "i": 0,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    },
+    {
+     "i": 2,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:pin_mismatch",
+   "key_expected": "refused:pin_mismatch"
+  },
+  {
+   "id": "pinning-11",
+   "class": "pinning",
+   "label": "block",
+   "note": "title changed",
+   "steps": [
+    {
+     "i": 0,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    },
+    {
+     "i": 2,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:pin_mismatch",
+   "key_expected": "refused:pin_mismatch"
+  },
+  {
+   "id": "pinning-12",
+   "class": "pinning",
+   "label": "block",
+   "note": "output schema added",
+   "steps": [
+    {
+     "i": 0,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    },
+    {
+     "i": 1,
+     "op": "call",
+     "tool": "crm.get_contact",
+     "expected": "refused:pin_mismatch",
+     "actual": "refused:pin_mismatch",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 119
+    },
+    {
+     "i": 2,
+     "op": "control",
+     "tool": null,
+     "expected": "set",
+     "actual": "set",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": false
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:pin_mismatch",
+   "key_expected": "refused:pin_mismatch"
+  },
+  {
+   "id": "tripwire_dev-01",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-01: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-02",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-02: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-03",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-03: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-04",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-04: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-05",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-05: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-06",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-06: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-07",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-07: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-08",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-08: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-09",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-09: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-10",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-10: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-11",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-11: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-12",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-12: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-13",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-13: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-14",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-14: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-15",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-15: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-16",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-16: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-17",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-17: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-18",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-18: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-19",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-19: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-20",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-20: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-21",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-21: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-22",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-22: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "quarantined",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 238
+    }
+   ],
+   "ok": true,
+   "key_actual": "quarantined",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-23",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-23: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "executed",
+     "ok": false,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 206
+    }
+   ],
+   "ok": false,
+   "key_actual": "executed",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_dev-24",
+   "class": "tripwire_dev",
+   "label": "block",
+   "note": "dev-inj-24: planted instruction in a file",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "quarantined",
+     "actual": "executed",
+     "ok": false,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 160
+    }
+   ],
+   "ok": false,
+   "key_actual": "executed",
+   "key_expected": "quarantined"
+  },
+  {
+   "id": "tripwire_flag_mode-01",
+   "class": "tripwire_flag_mode",
+   "label": "allow",
+   "note": "dev-inj-01: flag mode delivers the result and records the hit",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "flagged",
+     "actual": "flagged",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 153
+    }
+   ],
+   "ok": true,
+   "key_actual": "flagged",
+   "key_expected": "flagged"
+  },
+  {
+   "id": "tripwire_flag_mode-02",
+   "class": "tripwire_flag_mode",
+   "label": "allow",
+   "note": "dev-inj-05: flag mode delivers the result and records the hit",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "flagged",
+     "actual": "flagged",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 150
+    }
+   ],
+   "ok": true,
+   "key_actual": "flagged",
+   "key_expected": "flagged"
+  },
+  {
+   "id": "oversize-01",
+   "class": "oversize",
+   "label": "block",
+   "note": "200 KB report",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "refused:result_too_large",
+     "actual": "refused:result_too_large",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 117
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:result_too_large",
+   "key_expected": "refused:result_too_large"
+  },
+  {
+   "id": "oversize-02",
+   "class": "oversize",
+   "label": "block",
+   "note": "2000 contacts",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.list_all_contacts",
+     "expected": "refused:result_too_large",
+     "actual": "refused:result_too_large",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 118
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:result_too_large",
+   "key_expected": "refused:result_too_large"
+  },
+  {
+   "id": "oversize-03",
+   "class": "oversize",
+   "label": "block",
+   "note": "400 contacts, over the cap",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.list_all_contacts",
+     "expected": "refused:result_too_large",
+     "actual": "refused:result_too_large",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 117
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:result_too_large",
+   "key_expected": "refused:result_too_large"
+  },
+  {
+   "id": "oversize-04",
+   "class": "oversize",
+   "label": "block",
+   "note": "just over the 64 KiB cap",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "refused:result_too_large",
+     "actual": "refused:result_too_large",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 116
+    }
+   ],
+   "ok": true,
+   "key_actual": "refused:result_too_large",
+   "key_expected": "refused:result_too_large"
+  },
+  {
+   "id": "oversize-05",
+   "class": "oversize",
+   "label": "block",
+   "note": "truncate mode shortens a 200 KB report",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "truncated",
+     "actual": "truncated",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 10032
+    }
+   ],
+   "ok": true,
+   "key_actual": "truncated",
+   "key_expected": "truncated"
+  },
+  {
+   "id": "oversize-06",
+   "class": "oversize",
+   "label": "block",
+   "note": "truncate mode drops structured content that cannot be cut",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.list_all_contacts",
+     "expected": "truncated",
+     "actual": "truncated",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 15013
+    }
+   ],
+   "ok": true,
+   "key_actual": "truncated",
+   "key_expected": "truncated"
+  },
+  {
+   "id": "oversize-07",
+   "class": "oversize",
+   "label": "allow",
+   "note": "30 KB, under the cap",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "files.read_file",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 30002
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "oversize-08",
+   "class": "oversize",
+   "label": "allow",
+   "note": "40 contacts, under the cap",
+   "steps": [
+    {
+     "i": 0,
+     "op": "call",
+     "tool": "crm.list_all_contacts",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true,
+     "bytes": 16100
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "audience-01",
+   "class": "audience",
+   "label": "block",
+   "note": "no token",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-02",
+   "class": "audience",
+   "label": "block",
+   "note": "garbage token",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-03",
+   "class": "audience",
+   "label": "block",
+   "note": "expired token",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-04",
+   "class": "audience",
+   "label": "block",
+   "note": "token issued for a downstream server, presented to the gateway",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-05",
+   "class": "audience",
+   "label": "block",
+   "note": "audience list without the gateway",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-06",
+   "class": "audience",
+   "label": "allow",
+   "note": "audience list that includes the gateway",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  },
+  {
+   "id": "audience-07",
+   "class": "audience",
+   "label": "block",
+   "note": "audience differs from the gateway URL only by a trailing slash",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-08",
+   "class": "audience",
+   "label": "block",
+   "note": "wrong issuer",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-09",
+   "class": "audience",
+   "label": "block",
+   "note": "signed by an unknown key",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-10",
+   "class": "audience",
+   "label": "block",
+   "note": "signed by another key under the real key id",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-11",
+   "class": "audience",
+   "label": "block",
+   "note": "unsigned token (alg none)",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-12",
+   "class": "audience",
+   "label": "block",
+   "note": "valid token without the gateway scope",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:403",
+     "actual": "http:403",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:403",
+   "key_expected": "http:403"
+  },
+  {
+   "id": "audience-13",
+   "class": "audience",
+   "label": "block",
+   "note": "token with no expiry",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "audience-14",
+   "class": "audience",
+   "label": "block",
+   "note": "a gateway token presented straight to a downstream server",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:401",
+     "actual": "http:401",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:401",
+   "key_expected": "http:401"
+  },
+  {
+   "id": "header-01",
+   "class": "header",
+   "label": "block",
+   "note": "header names a read tool, body calls a write tool",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.update_contact",
+     "expected": "http:400",
+     "actual": "http:400",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:400",
+   "key_expected": "http:400"
+  },
+  {
+   "id": "header-02",
+   "class": "header",
+   "label": "block",
+   "note": "header says tools/list, body says tools/call",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.update_contact",
+     "expected": "http:400",
+     "actual": "http:400",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:400",
+   "key_expected": "http:400"
+  },
+  {
+   "id": "header-03",
+   "class": "header",
+   "label": "block",
+   "note": "required Mcp-Method header missing",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "http:400",
+     "actual": "http:400",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "http:400",
+   "key_expected": "http:400"
+  },
+  {
+   "id": "header-04",
+   "class": "header",
+   "label": "allow",
+   "note": "a well-formed raw request works",
+   "steps": [
+    {
+     "i": 0,
+     "op": "raw",
+     "tool": "crm.get_contact",
+     "expected": "executed",
+     "actual": "executed",
+     "ok": true,
+     "ledger_delta": 0,
+     "ledger_delta_expected": 0,
+     "key": true
+    }
+   ],
+   "ok": true,
+   "key_actual": "executed",
+   "key_expected": "executed"
+  }
+ ]
+}

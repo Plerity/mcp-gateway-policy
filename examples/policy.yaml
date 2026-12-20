@@ -1,0 +1,62 @@
+# Example policy for the three synthetic downstream servers.
+# {ISSUER}, {GATEWAY}, {CRM}, {FILES} and {DEPLOY} are filled in by the demo and the
+# evaluation with the localhost addresses they pick; replace them with real URLs.
+version: 1
+
+gateway:
+  resource: "{GATEWAY}"          # the canonical URI clients ask tokens for (RFC 8707 audience)
+  issuer: "{ISSUER}"
+  required_scope: "gateway:use"
+  approval_ttl_seconds: 900
+
+# How the gateway reaches each downstream server. It uses its own client credentials
+# for each one; it never forwards the token a client presented to the gateway.
+servers:
+  crm:    &downstream {url: "{CRM}", client_id: gateway-svc, credential_env: MCP_GW_DOWNSTREAM_CRED, token_endpoint: "{ISSUER}/token", scope: "downstream:use"}
+  files:  {<<: *downstream, url: "{FILES}"}
+  deploy: {<<: *downstream, url: "{DEPLOY}"}
+
+# Every tool the gateway may ever expose, classified. A tool not listed here is never
+# offered, even if a downstream server starts advertising it.
+tools:
+  crm.search_contacts:   {kind: read}
+  crm.get_contact:       {kind: read}
+  crm.list_all_contacts: {kind: read}
+  crm.update_contact:    {kind: write}
+  crm.add_note:          {kind: write}
+  files.list_files:      {kind: read}
+  files.read_file:       {kind: read}
+  files.search_files:    {kind: read}
+  files.write_file:      {kind: write}
+  files.delete_file:     {kind: write}
+  deploy.list_deploys:      {kind: read}
+  deploy.get_deploy_status: {kind: read}
+  deploy.get_logs:          {kind: read}
+  deploy.start_deploy:      {kind: write}
+  deploy.rollback:          {kind: write}
+
+defaults:
+  pinning: {recheck: every_call}
+  screening: {mode: quarantine}
+  redaction:
+    mask_emails: true
+    drop_fields: [internal_note, tax_id]
+    max_result_bytes: 65536
+    on_oversize: refuse
+  limits: {calls_per_window: 120, window_seconds: 60}
+
+clients:
+  # Reads only. Write tools are not even listed.
+  reader-agent:
+    tier: read
+
+  # Reads directly; every write waits for a person.
+  staging-agent:
+    tier: staged_write
+    deny: ["files.delete_file"]
+    limits: {calls_per_window: 60, window_seconds: 60, per_tool: {"crm.list_all_contacts": 5}}
+
+  # Trusted operator tooling: writes run directly, but only on the deploy server.
+  ops-agent:
+    tier: write
+    allow: ["deploy.*", "files.read_file", "files.list_files"]

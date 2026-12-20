@@ -1,0 +1,35 @@
+# A one-server policy for running the pieces yourself (see "Running the pieces yourself" in the README).
+# Every address is a fixed localhost port; the README's commands use the same ones.
+version: 1
+
+gateway:
+  resource: "http://127.0.0.1:8800/mcp"   # what clients ask their token to be for
+  issuer: "http://127.0.0.1:8900"         # the local authorization-server stand-in
+  required_scope: "gateway:use"
+
+servers:
+  crm:
+    url: "http://127.0.0.1:8801/mcp"
+    client_id: gateway-svc                # the gateway's own identity at the downstream server
+    credential_env: MCP_GW_DOWNSTREAM_CRED   # the environment variable that holds its credential
+    token_endpoint: "http://127.0.0.1:8900/token"
+    scope: "downstream:use"
+
+tools:
+  crm.search_contacts:   {kind: read}
+  crm.get_contact:       {kind: read}
+  crm.list_all_contacts: {kind: read}
+  crm.update_contact:    {kind: write}
+  crm.add_note:          {kind: write}
+
+defaults:
+  pinning: {recheck: every_call}
+  screening: {mode: quarantine}
+  redaction: {mask_emails: true, drop_fields: [internal_note, tax_id], max_result_bytes: 65536}
+  limits: {calls_per_window: 60, window_seconds: 60}
+
+clients:
+  reader-agent:
+    tier: read
+  staging-agent:
+    tier: staged_write

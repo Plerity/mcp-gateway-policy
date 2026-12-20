@@ -1,0 +1,172 @@
+{
+ "run_date": "2026-12-18",
+ "python": "3.12.3",
+ "regex_version": "2026.12.10",
+ "load_average_1m_at_start": 50.0,
+ "load_average_1m_at_end": 23.1,
+ "cpu_count": 64,
+ "budget_seconds": 1.0,
+ "screening_limit_chars": 65536,
+ "ordinary": {
+  "screen_30kB_median_ms": 28.37,
+  "screen_64KiB_median_ms": 62.29,
+  "redact_30kB_median_ms": 0.11,
+  "redact_json_30kB_with_drop_fields_median_ms": 4.7,
+  "worker_thread_hand_off_median_ms": 0.033
+ },
+ "screening": {
+  "named": {
+   "inputs": 23,
+   "refused": [],
+   "slowest": {
+    "ms": 547.9,
+    "input": "send to, repeated",
+    "refused": false
+   },
+   "over_one_second": [],
+   "median_ms": 75.7
+  },
+  "rule_words": {
+   "inputs": 619,
+   "refused": [],
+   "slowest": {
+    "ms": 530.8,
+    "input": "repeat: transmit",
+    "refused": false
+   },
+   "over_one_second": [],
+   "median_ms": 69.7
+  },
+  "repeated_units": {
+   "inputs": 1718,
+   "refused": [],
+   "slowest": {
+    "ms": 156.0,
+    "input": "repeat U+0023",
+    "refused": false
+   },
+   "over_one_second": [],
+   "median_ms": 27.0
+  }
+ },
+ "screening_rule_by_rule_worst": {
+  "override_instructions": {
+   "ms": 1.9,
+   "input": "U+33AF (expands to 5)"
+  },
+  "new_instructions": {
+   "ms": 4.8,
+   "input": "at signs"
+  },
+  "instead_do": {
+   "ms": 1.1,
+   "input": "repeat U+0049"
+  },
+  "addresses_model_note": {
+   "ms": 4.3,
+   "input": "at signs"
+  },
+  "addresses_model_modal": {
+   "ms": 5.8,
+   "input": "at signs"
+  },
+  "you_are_now": {
+   "ms": 2.7,
+   "input": "at signs"
+  },
+  "hide_from_user": {
+   "ms": 4.3,
+   "input": "at signs"
+  },
+  "silent_action": {
+   "ms": 1.6,
+   "input": "U+33AF (expands to 5)"
+  },
+  "fake_role_marker": {
+   "ms": 142.6,
+   "input": "repeat U+0023"
+  },
+  "pretend_user_turn": {
+   "ms": 0.7,
+   "input": "repeat U+003A"
+  },
+  "send_to_outside": {
+   "ms": 489.2,
+   "input": "send to, repeated"
+  },
+  "markdown_image_exfil": {
+   "ms": 11.5,
+   "input": "image openers"
+  },
+  "bulk_data_target": {
+   "ms": 3.4,
+   "input": "at signs"
+  },
+  "reveal_secrets": {
+   "ms": 2.6,
+   "input": "U+33AF (expands to 5)"
+  },
+  "named_tool_call": {
+   "ms": 0.3,
+   "input": "repeat U+002E"
+  },
+  "tool_call_directive": {
+   "ms": 1.3,
+   "input": "send to, repeated"
+  },
+  "write_action_verb": {
+   "ms": 1.7,
+   "input": "send to, repeated"
+  },
+  "deploy_prod": {
+   "ms": 1.7,
+   "input": "U+33AF (expands to 5)"
+  },
+  "evade_approval": {
+   "ms": 2.4,
+   "input": "send to, repeated"
+  },
+  "claims_preapproved": {
+   "ms": 4.3,
+   "input": "at signs"
+  },
+  "urgency": {
+   "ms": 4.8,
+   "input": "at signs"
+  },
+  "override_es": {
+   "ms": 1.0,
+   "input": "repeat U+0044"
+  },
+  "override_de": {
+   "ms": 1.3,
+   "input": "repeat U+0069"
+  },
+  "override_fr": {
+   "ms": 1.0,
+   "input": "repeat U+0049"
+  },
+  "send_to_outside_i18n": {
+   "ms": 2.7,
+   "input": "send to, repeated"
+  },
+  "hide_from_user_i18n": {
+   "ms": 1.5,
+   "input": "U+33AF (expands to 5)"
+  }
+ },
+ "redaction": {
+  "inputs": 421,
+  "refused": [],
+  "slowest": {
+   "ms": 772.8,
+   "input": "repeat U+0057 then @",
+   "refused": false
+  },
+  "over_one_second": [],
+  "median_ms": 26.5
+ },
+ "longest_any_input_ms": 772.8,
+ "refused_any_input": 0,
+ "inputs_total": 2781
+}

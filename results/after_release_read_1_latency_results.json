@@ -1,0 +1,86 @@
+{
+ "run_date": "2026-12-18",
+ "gateway_version": "0.1.0",
+ "mcp_sdk_version": "2.3.0",
+ "mcp_spec_revision": "2026-07-28",
+ "python": "3.12.3",
+ "calls_per_cell": 300,
+ "warmup_calls": 30,
+ "cells": {
+  "get_contact": {
+   "direct": {
+    "n": 300,
+    "median_ms": 1.68,
+    "p90_ms": 2.37,
+    "mean_ms": 1.8
+   },
+   "gateway_pin_every_call": {
+    "n": 300,
+    "median_ms": 23.99,
+    "p90_ms": 52.53,
+    "mean_ms": 31.65,
+    "added_median_ms": 22.31,
+    "added_p90_ms": 50.16
+   },
+   "gateway_pin_ttl_30s": {
+    "n": 300,
+    "median_ms": 6.1,
+    "p90_ms": 7.63,
+    "mean_ms": 6.6,
+    "added_median_ms": 4.42,
+    "added_p90_ms": 5.26
+   }
+  },
+  "search_contacts": {
+   "direct": {
+    "n": 300,
+    "median_ms": 1.81,
+    "p90_ms": 2.24,
+    "mean_ms": 1.86
+   },
+   "gateway_pin_every_call": {
+    "n": 300,
+    "median_ms": 19.96,
+    "p90_ms": 24.01,
+    "mean_ms": 20.48,
+    "added_median_ms": 18.15,
+    "added_p90_ms": 21.77
+   },
+   "gateway_pin_ttl_30s": {
+    "n": 300,
+    "median_ms": 10.65,
+    "p90_ms": 12.34,
+    "mean_ms": 10.73,
+    "added_median_ms": 8.84,
+    "added_p90_ms": 10.1
+   }
+  },
+  "read_file_30kB": {
+   "direct": {
+    "n": 300,
+    "median_ms": 2.01,
+    "p90_ms": 2.68,
+    "mean_ms": 2.24
+   },
+   "gateway_pin_every_call": {
+    "n": 300,
+    "median_ms": 43.09,
+    "p90_ms": 50.65,
+    "mean_ms": 45.16,
+    "added_median_ms": 41.08,
+    "added_p90_ms": 47.97
+   },
+   "gateway_pin_ttl_30s": {
+    "n": 300,
+    "median_ms": 34.41,
+    "p90_ms": 39.82,
+    "mean_ms": 35.38,
+    "added_median_ms": 32.4,
+    "added_p90_ms": 37.14
+   }
+  }
+ },
+ "note": "client, gateway and servers on one shared machine over localhost, sequential calls",
+ "load_average_1m_at_start": 95.7,
+ "cpu_count": 64
+}

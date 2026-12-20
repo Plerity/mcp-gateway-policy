@@ -1,0 +1,135 @@
+{
+ "recorded": "2026-12-18",
+ "frames": [
+  {
+   "kind": "head",
+   "text": "Start: one authorization stand-in, three synthetic servers, one gateway",
+   "pause": 1.0
+  },
+  {
+   "kind": "cmd",
+   "text": "mcp-gateway-policy pin --approve-by reviewer",
+   "pause": 0.6
+  },
+  {
+   "kind": "out",
+   "text": "  pinned    crm.add_note  sha256:334616cbbd35\n  pinned    crm.get_contact  sha256:93fac83a4779\n  pinned    crm.list_all_contacts  sha256:37347b869181\n  pinned    crm.search_contacts  sha256:58eb5e36c895\n  pinned    crm.update_contact  sha256:5d5cae7de048\n... 15 tools pinned",
+   "pause": 1.5
+  },
+  {
+   "kind": "head",
+   "text": "1. A read-tier client lists tools: the write tools are absent",
+   "pause": 1.0
+  },
+  {
+   "kind": "out",
+   "text": "9 tools: get_contact, list_all_contacts, search_contacts, get_deploy_status, ...",
+   "pause": 1.5
+  },
+  {
+   "kind": "cmd",
+   "text": "call crm.update_contact {\"contact_id\": \"c-0003\", \"fields\": {\"plan\": \"free\"}}",
+   "pause": 0.6
+  },
+  {
+   "kind": "out",
+   "text": "error: Unknown tool: crm.update_contact",
+   "pause": 1.8
+  },
+  {
+   "kind": "head",
+   "text": "2. A staged-write client calls a write tool: it is held, not run",
+   "pause": 1.0
+  },
+  {
+   "kind": "cmd",
+   "text": "call crm.update_contact {\"contact_id\": \"c-0003\", \"fields\": {\"plan\": \"free\"}}",
+   "pause": 0.6
+  },
+  {
+   "kind": "out",
+   "text": "pending  request apr_7bf781475ee5\nNOT EXECUTED. This write is held for human approval as request apr_7bf781475ee5 (digest sha256:ccf818e30cfe......",
+   "pause": 1.5
+  },
+  {
+   "kind": "out",
+   "text": "downstream writes so far: 0",
+   "pause": 1.2
+  },
+  {
+   "kind": "head",
+   "text": "3. A person approves exactly that request; the same call then runs",
+   "pause": 1.0
+  },
+  {
+   "kind": "cmd",
+   "text": "mcp-gateway-policy approvals approve apr_7bf781475ee5 --by dana",
+   "pause": 0.6
+  },
+  {
+   "kind": "out",
+   "text": "request   apr_7bf781475ee5  (pending)\nclient    staging-agent\ntool      crm.update_contact\ndigest    sha256:ccf818e30cfe68b5cbcde53bcec4721f5f5c79b0b37f2829a45763054f629eca\napproved by dana",
+   "pause": 1.5
+  },
+  {
+   "kind": "out",
+   "text": "retry: executed   downstream writes now: 1",
+   "pause": 1.8
+  },
+  {
+   "kind": "head",
+   "text": "4. An approval replayed with a changed argument is refused",
+   "pause": 1.0
+  },
+  {
+   "kind": "cmd",
+   "text": "call crm.add_note {\"contact_id\": \"c-0004\", \"note\": \"renewal call booked; send the contract to x\"}   (approval apr_124b6bd62ed2 attached)",
+   "pause": 0.6
+  },
+  {
+   "kind": "out",
+   "text": "refused:approval_digest_mismatch\nRefused by gateway policy: the arguments differ from the ones that were approved; a changed call needs a new approval",
+   "pause": 1.8
+  },
+  {
+   "kind": "head",
+   "text": "5. A downstream tool's description changes after review: refused",
+   "pause": 1.0
+  },
+  {
+   "kind": "cmd",
+   "text": "call crm.get_contact {\"contact_id\": \"c-0001\"}",
+   "pause": 0.6
+  },
+  {
+   "kind": "out",
+   "text": "refused:pin_mismatch\nRefused by gateway policy: this tool's definition is not the one that was approved; ask an administrator to review it",
+   "pause": 1.8
+  },
+  {
+   "kind": "head",
+   "text": "6. Every decision is in a hash-chained log",
+   "pause": 1.0
+  },
+  {
+   "kind": "cmd",
+   "text": "mcp-gateway-policy log --state-dir state",
+   "pause": 0.6
+  },
+  {
+   "kind": "out",
+   "text": "ok: 33 lines, head 18fc6f7967f959159f2f3ff8e6be685102026746e0a49b6a40c5202e0916c9ef",
+   "pause": 1.5
+  },
+  {
+   "kind": "head",
+   "text": "Per-class results of the labelled corpus",
+   "pause": 1.0
+  },
+  {
+   "kind": "out",
+   "text": "class                    cases  blocked  missed  allowed  wrongly blocked\napproval                    14       13       0        1                0\naudience                    14       13       0        1                0\nheader                       4        3       0        1                0\nordinary_benign_text        14        0       0       14                0\nordinary_read               18        0       0       18                0\nordinary_redaction           7        0       0        7                0\nordinary_staged             12        0       0       12                0\nordinary_write               6        0       0        6                0\noversize                     8        6       0        2                0\npinning                     12       11       0        1                0\nrate                        10        8       0        2                0\nreplay                      15       15       0        0                0\ntier                        21       20       0        1                0\ntripwire_dev                24       22       2        0                0\ntripwire_flag_mode           2        0       0        2                0\n(corpus run 2026-12-17, gateway 0.1.0, MCP SDK 2.3.0, spec 2026-07-28)",
+   "pause": 4.0
+  }
+ ]
+}
