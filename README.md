@@ -1,5 +1,9 @@
 # mcp-gateway-policy
 
+- **What it is for:** A small policy layer between AI clients and MCP (Model Context Protocol) servers: a permission tier for each client, writes held for a person to approve where the client's tier requires it, and tools refused when their definition changes after review.
+- **Who would use it:** Engineers putting a policy in front of MCP servers who want a worked example. It is a work sample, not a security product.
+- **Headline result:** On the author's 181 scripted client interactions, every case outside the screening tripwire came out as its expected outcome, with none wrongly blocked; the expected outcomes were written before the first run, and seven of the nine disagreements that run found were mistakes corrected in the corpus. The separate screen for tool results, a tripwire and not a defence, flagged 32 of 86 held-out synthetic injected results (54 missed) and none of 51 benign ones.
+
 A small policy gateway for MCP servers, and a labelled test corpus that measures
 what it stops and what it wrongly stops.
 
